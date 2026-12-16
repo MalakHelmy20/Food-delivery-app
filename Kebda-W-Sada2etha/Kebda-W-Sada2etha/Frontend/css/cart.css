@@ -1,0 +1,121 @@
+/* =========================================================
+   THE CART BUTTON AND THE CHECKOUT BUTTON (every page)
+   They float over the page in the bottom corner, next to the
+   light / dark switch, so they never move anything on the
+   approved landing page. Same idea as the switch itself.
+   ========================================================= */
+
+.cart-fab,
+.checkout-fab {
+  position: fixed;
+  right: 16px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #1D1D1D;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+}
+
+.cart-fab { bottom: 80px; }        /* the switch is at 16px */
+.checkout-fab { bottom: 148px; }
+
+.cart-fab svg { width: 20px; height: 20px; }
+.checkout-fab svg { width: 18px; height: 18px; }
+
+.cart-fab .fab-label,
+.checkout-fab .fab-label {
+  font-family: var(--font-label);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.cart-fab:hover,
+.checkout-fab:hover { background: var(--accent-box); }
+
+/* the number of items, top right corner of the cart button */
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: #1D1D1D;
+  border: 1px solid var(--accent);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+/* "hidden" has to win over the display: flex above */
+.cart-fab[hidden],
+.checkout-fab[hidden],
+.cart-count[hidden] { display: none; }
+
+/* the little "added to cart" line that appears and goes away */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 1001;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  background: #1D1D1D;
+  color: #FFFFFF;
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* on a phone the two buttons lie side by side along the bottom edge,
+   so they cover as little of the page as possible, and the light /
+   dark switch moves to the other corner */
+@media (max-width: 600px) {
+  .theme-toggle { left: 12px; right: auto; }
+
+  .cart-fab,
+  .checkout-fab {
+    flex-direction: row;
+    width: auto;
+    height: 46px;
+    padding: 0 15px;
+    border-radius: 999px;
+    gap: 8px;
+    bottom: 14px;
+  }
+
+  .cart-fab { right: 12px; }
+  .checkout-fab { right: 98px; }
+
+  .cart-fab svg,
+  .checkout-fab svg { width: 16px; height: 16px; }
+
+  .cart-fab .fab-label,
+  .checkout-fab .fab-label { font-size: 9px; letter-spacing: 1px; }
+
+  .toast { bottom: 74px; }
+}

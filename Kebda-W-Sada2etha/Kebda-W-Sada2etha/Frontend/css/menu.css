@@ -1,0 +1,494 @@
+/* the four category pages */
+
+/* ---- a few colours these pages need on top of style.css ---- */
+:root {
+  --pad: 40px;          /* space at the left and right edge of the page */
+  --gap: 26px;          /* space between two cards */
+  --panel: #FFFFFF;     /* card background */
+  --line: #E6E6E6;      /* thin line around a card */
+  --muted: #7C7C7C;     /* small grey text */
+  --bar: #23262D;       /* the dark header bar */
+}
+
+/* on a wide screen the page keeps a little more air at the edges */
+@media (min-width: 1280px) {
+  :root { --pad: 51px; }
+}
+@media (min-width: 1600px) {
+  :root { --pad: 72px; }
+}
+
+/* the same colours in dark mode */
+html.dark {
+  --panel: #2C3037;
+  --line: #3B3F47;
+  --muted: #9EA0A3;
+}
+
+/* 1. the dark bar at the top */
+#header {
+  display: flex;
+  align-items: center;
+  height: 80px;
+  padding: 0 var(--pad);
+  background: var(--bar);
+  color: #FFFFFF;
+}
+
+#logo {
+  flex: none;               /* the logo keeps its width */
+  font-family: var(--font-logo);
+  font-size: 30px;
+  color: #FFFFFF;
+}
+
+#logo small {
+  display: block;
+  margin-top: -6px;
+  padding-left: 2px;
+  font-family: var(--font-body);
+  font-size: 9px;
+  letter-spacing: 2.8px;
+}
+
+#nav {
+  display: flex;
+  gap: 44px;
+  margin-left: 150px;
+}
+
+#nav a {
+  font-family: var(--font-nav);
+  font-size: 20px;
+  color: #FFFFFF;
+  white-space: nowrap;      /* a link never breaks in the middle of a word */
+}
+
+#nav a:hover,
+#nav a.active {
+  color: var(--accent);
+}
+
+#order {
+  margin-left: auto;
+  white-space: nowrap;      /* ORDER NOW stays on one line */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 40px;
+  background: #FFFFFF;
+  color: #1D1D1D;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+#order:hover {
+  background: var(--accent);
+}
+
+/* 2. where we are */
+#crumbs {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px var(--pad) 10px;
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#crumbs a:hover {
+  color: var(--accent);
+}
+
+/* the page name is a real heading, it just looks like the rest of the line */
+#crumbs h1 {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2.4px;
+  color: var(--accent);
+}
+
+/* 3. the category picture */
+#banner img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* 4. the intro line and the dish count */
+#intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px var(--pad) 0;
+}
+
+#intro p {
+  max-width: 720px;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+#count {
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* 5. the four categories */
+#tabs {
+  display: flex;
+  flex-wrap: wrap;          /* the tabs wrap between tabs, never inside one */
+  gap: 38px;
+  margin: 14px var(--pad) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#tabs a {
+  padding-bottom: 14px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+#tabs a:hover {
+  color: var(--text);
+}
+
+#tabs a.active {
+  font-weight: 700;
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* 6. the dish cards */
+#cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  padding: 20px var(--pad) 70px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  /* four cards and three gaps fill the row exactly */
+  flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+/* the picture keeps the same shape on every card, and grows a
+   little on a wide screen so the first row stays on the screen */
+.card img {
+  width: 100%;
+  height: clamp(142px, 11vw, 210px);
+  object-fit: cover;
+}
+
+.card h2 {
+  padding: 13px 16px 0;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  line-height: 22px;
+}
+
+.card .desc {
+  padding: 5px 16px 0;
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--muted);
+}
+
+/* margin-top: auto pushes the price to the bottom, so the prices
+   of one row line up even when a description is longer */
+.card .price {
+  margin-top: auto;
+  padding: 12px 16px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.card .price span {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* A page with more than four dishes shows five cards across on a
+   wide screen: <div id="cards" class="five">.
+   The Sandwiches page has exactly four, so it keeps four. */
+@media (min-width: 1300px) {
+  #cards.five .card { flex: 0 0 calc((100% - 4 * var(--gap)) / 5); }
+}
+
+/* The Desserts page has only three dishes, so its three cards share
+   the whole row instead of leaving an empty space on the right. */
+@media (min-width: 901px) {
+  #cards.three .card { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); }
+}
+
+/* two across on a tablet */
+@media (max-width: 900px) {
+  .card { flex: 0 0 calc((100% - var(--gap)) / 2); }
+}
+
+/* one card per row on a phone */
+@media (max-width: 600px) {
+  .card { flex: 0 0 100%; }
+}
+
+/* 7. the footer */
+#footer {
+  display: flex;
+  height: 189px;
+  padding: 38px var(--pad) 0;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+}
+
+/* the five blocks take the same share of the width as on the
+   landing page, so they sit in the same places */
+#footer-logo {
+  flex: 0 0 20.9%;
+  margin-top: 30px;
+  padding-left: 10px;
+  font-family: var(--font-logo);
+  font-size: 40px;
+  color: #393C42;
+}
+
+#footer-logo small {
+  display: block;
+  margin-top: -10px;
+  padding-left: 3px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 3.2px;
+}
+
+.footer-col {
+  padding-top: 0;
+  font-size: 16px;
+  color: var(--footer-text);
+}
+
+.footer-col li {
+  display: flex;
+  align-items: flex-start;
+  height: 46px;
+  white-space: nowrap;
+}
+
+/* the little square in front of a link */
+.footer-col.links li::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 4px;
+  margin: 10px 15px 0 0;
+  background: var(--footer-text);
+}
+
+.footer-col .head {
+  font-weight: 700;
+}
+
+.footer-col img {
+  flex: none;
+  margin: 6px 8px 0 0;
+}
+
+.footer-col a:hover {
+  color: var(--accent);
+}
+
+#footer-links {
+  flex: 0 0 14%;
+}
+
+#footer-links-two {
+  flex: 0 0 17.9%;
+}
+
+#footer-contact {
+  flex: 0 0 27.1%;
+}
+
+/* 8. the dark bar at the bottom */
+#bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 87px;
+  padding: 0 calc(var(--pad) + 10px);
+  background: var(--bottom-bg);
+  color: var(--bottom-text);
+}
+
+#bottom p {
+  font-size: 20px;
+  line-height: 27px;
+}
+
+#socials {
+  display: flex;
+  gap: 7px;
+}
+
+#socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 41px;
+  height: 41px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+
+/* 9. narrow screens */
+
+/* --- between a small laptop and a tablet --- */
+@media (max-width: 1100px) {
+  /* the header row still fits, with less space between the links */
+  #nav {
+    margin-left: 32px;
+    gap: 22px;
+  }
+}
+
+/* --- tablet and phone: the header stacks, the footer stacks --- */
+@media (max-width: 900px) {
+
+  /* logo and ORDER NOW on the first row, the links on a second row */
+  #header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 18px var(--pad);
+    gap: 14px 0;
+  }
+
+  #nav {
+    order: 3;
+    flex: 0 0 100%;         /* the links take the whole second row */
+    margin-left: 0;
+    gap: 12px 28px;
+    flex-wrap: wrap;        /* and wrap between links if they do not fit */
+  }
+
+  #order {
+    order: 2;
+  }
+
+  /* a shorter banner so the dishes are still near the top of the screen */
+  #banner img {
+    height: 170px;
+  }
+
+  /* the paragraph above the dish count instead of next to it */
+  #intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  #tabs {
+    gap: 24px;
+  }
+
+  /* the footer becomes a centred column */
+  #footer {
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    padding: 40px var(--pad) 30px;
+    gap: 26px;
+    text-align: center;
+  }
+
+  #footer-logo,
+  #footer-links,
+  #footer-links-two,
+  #footer-contact,
+  #footer-mails {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  #footer-logo {
+    margin-top: 0;
+    padding-left: 0;
+  }
+
+  .footer-col li {
+    justify-content: center;
+    height: 34px;
+  }
+
+  /* the dark bar at the bottom, centred */
+  #bottom {
+    flex-direction: column;
+    justify-content: center;
+    height: auto;
+    gap: 16px;
+    padding: 22px var(--pad);
+  }
+
+  #bottom p {
+    font-size: 15px;
+    line-height: 22px;
+  }
+}
+
+/* --- phone --- */
+@media (max-width: 600px) {
+
+  #header {
+    padding: 16px var(--pad);
+  }
+
+  #nav {
+    gap: 10px 20px;
+  }
+
+  #nav a {
+    font-size: 17px;
+  }
+
+  #order {
+    width: 108px;
+    height: 36px;
+    font-size: 10px;
+  }
+
+  #crumbs {
+    flex-wrap: wrap;
+  }
+
+  #banner img {
+    height: 140px;
+  }
+
+  #tabs {
+    gap: 18px;
+  }
+}

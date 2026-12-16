@@ -1,0 +1,436 @@
+/* =========================================================
+   THE DISH PAGE (dish.html)
+   Built to look like the page in the video: the picture on the
+   left, the dish on the right, three strips under both.
+   It uses the same colours, fonts, header, breadcrumb and
+   footer as the four category pages (css/style.css and
+   css/menu.css), so it reads as the same site.
+   ========================================================= */
+
+:root {
+  /* a grey for the long paragraphs, darker than --muted so it
+     stays comfortable to read at this size */
+  --body-soft: #565A5F;
+  /* and a lighter grey for the tiny labels under the boxes,
+     still dark enough to pass AA */
+  --label-soft: #6B6F74;
+  /* the brand orange is too light to read as small text on the light
+     background, so the small labels use a deeper amber (4.6:1) and the
+     orange stays for the boxes and buttons */
+  --accent-label: #A66100;
+  --star: #A66100;
+}
+
+html.dark {
+  --body-soft: #C7C9CD;
+  --label-soft: #A9ACB1;
+  --accent-label: #FFA600;
+  --star: #FFA600;
+}
+
+/* the back button, left of the logo, like the video */
+#back {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 16px;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 50%;
+  color: #FFFFFF;
+}
+
+#back svg { width: 16px; height: 16px; }
+
+#back:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* the dish name at the end of the breadcrumb */
+.crumb-now {
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--accent-label);
+}
+
+/* ---- 1. the two columns ---- */
+#dish {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 64px;
+  padding: 24px var(--pad) 40px;
+  align-items: stretch;   /* both columns end on the same line */
+}
+
+/* the picture: it takes the height of the column next to it, so the
+   two sides of the page always end on the same line */
+#photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+
+#photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  object-fit: cover;
+  background: var(--card-bg);
+}
+
+/* the small orange "chef's pick" flag on the corner of the picture */
+#photo .badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 9px 16px;
+  background: var(--accent);
+  color: #1D1D1D;
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+/* ---- 2. the dish itself ---- */
+#info { max-width: 560px; }
+
+#info .eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--accent-label);
+}
+
+#dishName {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.3vw, 42px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.2px;
+}
+
+/* 95 EGP   per large · serves 1-2 */
+.price-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.price-line b {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.price-line span {
+  font-size: 15px;
+  color: var(--body-soft);
+}
+
+/* the rating line */
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--body-soft);
+}
+
+.rating svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--star);
+}
+
+.rating b { color: var(--text); }
+
+.rating .dot { opacity: .6; }
+
+#dishDesc {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--body-soft);
+}
+
+/* ---- 3. the four small boxes ---- */
+.chips {
+  display: grid;
+  /* four across when there is room, two by two when the page is
+     narrow, and they always fill the row evenly */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.chips .meta {
+  padding: 13px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.chips .meta b {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.chips .meta span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--label-soft);
+}
+
+/* ---- 4. ingredients and allergens ---- */
+#info .label {
+  margin: 24px 0 8px;
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--accent-label);
+}
+
+#info .text {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--body-soft);
+}
+
+.allergens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.allergen {
+  padding: 5px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.allergen.none {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+#info .note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--label-soft);
+}
+
+/* ---- 5. quantity and add to cart ---- */
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 150px;
+  height: 56px;
+  padding: 0 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 44px;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--text);
+}
+
+.stepper button:hover:not(:disabled) { color: var(--accent); }
+
+.stepper button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.stepper span {
+  min-width: 30px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#addBtn {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 250px;
+  height: 56px;
+  padding: 0 30px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* the price inside the button: a real number, same size on every digit,
+   so 95 EGP and 160 EGP line up instead of jittering */
+#addBtn .btn-label {
+  white-space: nowrap;
+}
+
+#addBtn .btn-amount {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid currentColor;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  opacity: .92;
+  white-space: nowrap;
+}
+
+#addBtn:hover {
+  background: var(--accent);
+  color: #1D1D1D;
+}
+
+/* ---- 6. the three strips under the dish ---- */
+#strips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding: 0 var(--pad) 46px;
+}
+
+.strip {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.strip .tick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.strip .tick svg { width: 14px; height: 14px; }
+
+.strip b {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.strip span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--label-soft);
+}
+
+/* ---- 7. when the id in the address is wrong ---- */
+/* "hidden" has to win over the display: grid above */
+#dish[hidden] { display: none; }
+#missing {
+  padding: 80px var(--pad) 110px;
+  text-align: center;
+}
+
+#missing h1 {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+#missing p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--body-soft);
+}
+
+#missing a {
+  color: var(--accent-label);
+  border-bottom: 1px solid currentColor;
+}
+
+/* ---- 8. narrow screens ---- */
+/* two columns of text, so the four boxes go two by two */
+@media (max-width: 1100px) and (min-width: 1001px) {
+  .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1000px) {
+  #dish {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  #info { max-width: none; }
+  .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #strips {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 1000px) {
+  /* one column: the picture keeps the shape it has in the video */
+  #photo img {
+    height: auto;
+    aspect-ratio: 558 / 430;
+  }
+}
+
+@media (max-width: 600px) {
+  #dish { padding: 18px var(--pad) 30px; }
+  .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stepper { width: 100%; }
+  #addBtn { flex: 1 1 100%; min-width: 0; }
+  #back { margin-right: 10px; }
+}

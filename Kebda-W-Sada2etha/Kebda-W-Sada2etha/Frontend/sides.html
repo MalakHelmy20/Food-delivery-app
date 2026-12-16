@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sides &amp; Drinks | Kebda W Sada2etha</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- the theme is remembered in the browser, and applied here
+       before the page draws, so a dark page never flashes white -->
+  <script>
+    try {
+      if (localStorage.getItem("kebda-theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+
+<!-- the light / dark switch, bottom right corner -->
+<button class="theme-toggle" id="themeToggle" aria-label="Switch light / dark theme">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+</button>
+
+<!-- 1. the dark bar at the top -->
+<div id="header">
+  <a id="logo" href="index.html">Kebda<small>W SADA2ETHA</small></a>
+  <div id="nav">
+    <a href="index.html">Home</a>
+    <a class="active" href="index.html#menu">Menu</a>
+    <a href="index.html#about">About us</a>
+    <a href="index.html#contact">Contact us</a>
+    <a href="index.html#areas">Location</a>
+    <a href="my-orders.html">My Orders</a>
+  </div>
+  <a id="order" href="index.html#menu">Order Now</a>
+</div>
+
+<!-- 2. where we are: Home / Menu / this page -->
+<div id="crumbs">
+  <a href="index.html">Home</a>
+  <span>/</span>
+  <a href="index.html#menu">Menu</a>
+  <span>/</span>
+  <h1>Sides &amp; Drinks</h1>
+</div>
+
+<!-- 3. the category picture, edge to edge -->
+<div id="banner">
+  <img src="images/banners/sides.jpg" alt="">
+</div>
+
+<!-- 4. one line about the category, and how many dishes there are -->
+<div id="intro">
+  <p>The small bowls that make the plate: dips, pickles and salads made fresh every morning, plus something cold to drink with it.</p>
+  <span id="count" aria-live="polite"></span>
+</div>
+
+<!-- 5. the four categories -->
+<div id="tabs">
+    <a href="sandwiches.html">Sandwiches</a>
+    <a href="main-plates.html">Main Plates</a>
+    <a class="active" href="sides.html">Sides &amp; Drinks</a>
+    <a href="desserts.html">Desserts</a>
+</div>
+
+<!-- 6. the dishes. They are loaded from the API by js/menu.js -->
+<div id="cards" class="five" data-category="Sides &amp; Drinks"></div>
+
+<!-- 7. the footer -->
+<div id="footer">
+  <a id="footer-logo" href="index.html">Kebda<small>W SADA2ETHA</small></a>
+
+  <ul class="footer-col links" id="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#menu">Menu</a></li>
+    <li><a href="index.html#about">About Us</a></li>
+  </ul>
+
+  <ul class="footer-col links" id="footer-links-two">
+    <li><a href="index.html#contact">Contact Us</a></li>
+    <li><a href="index.html#areas">Delivery Areas</a></li>
+  </ul>
+
+  <ul class="footer-col" id="footer-contact">
+    <li class="head">Contact Info</li>
+    <li><img src="images/icons/phone.svg" alt="" width="12" height="12">03 4567 890</li>
+    <li><img src="images/icons/pin.svg" alt="" width="9" height="12">Alexandria, Egypt</li>
+  </ul>
+
+  <ul class="footer-col" id="footer-mails">
+    <li>info@kebdawsada2etha.eg</li>
+    <li>order@kebdawsada2etha.eg</li>
+    <li>help@kebdawsada2etha.eg</li>
+  </ul>
+</div>
+
+<!-- 8. the dark bar at the very bottom -->
+<div id="bottom">
+  <p>&copy; 2026 Kebda W Sada2etha. All Rights Reserved.</p>
+  <div id="socials">
+    <a href="#" aria-label="LinkedIn"><img src="images/icons/linkedin.svg" alt="" width="21" height="21"></a>
+    <a href="#" aria-label="Instagram"><img src="images/icons/instagram.svg" alt="" width="21" height="21"></a>
+    <a href="#" aria-label="Facebook"><img src="images/icons/facebook.svg" alt="" width="21" height="21"></a>
+  </div>
+</div>
+
+<!-- the cart button and the little message.
+     They float over the page, so they never move anything. -->
+<a class="cart-fab" id="cartFab" href="cart.html" aria-label="Cart, empty">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+  <span class="fab-label">Cart</span>
+  <span class="cart-count" id="cartCount" hidden>0</span>
+</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/api.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/theme.js"></script>
+  <!-- Christmas vibes: delete this one line to switch it off -->
+  <script src="js/christmas.js"></script>
+</body>
+</html>

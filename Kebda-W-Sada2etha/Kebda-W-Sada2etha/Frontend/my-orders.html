@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Orders | Kebda W Sada2etha</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem("kebda-theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/orders.css">
+</head>
+<body>
+  <header id="header">
+    <a id="logo" href="index.html">Kebda<small>W SADA2ETHA</small></a>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#menu">Menu</a>
+      <a href="cart.html">Cart</a>
+      <a class="active" href="my-orders.html" aria-current="page">My Orders</a>
+    </nav>
+  </header>
+
+  <button class="theme-toggle" id="themeToggle" aria-label="Switch light / dark theme" type="button">
+    <span class="moon" aria-hidden="true">☾</span>
+    <span class="sun" aria-hidden="true">☀</span>
+  </button>
+
+  <main class="form-page">
+    <h1>My Orders</h1>
+    <p id="ordersMessage" role="status">Loading your orders…</p>
+    <a class="text-link" id="emptyOrdersMenu" href="index.html#menu" hidden>Browse the menu</a>
+
+    <form id="editOrder" class="panel edit-order" hidden>
+      <h2>Edit order</h2>
+      <p id="editMessage" role="status"></p>
+      <fieldset id="editFields">
+        <div class="edit-layout">
+          <section aria-labelledby="editDelivery">
+            <h3 id="editDelivery">Delivery details</h3>
+            <label>Full name <input name="name" autocomplete="name" maxlength="100" required></label>
+            <label>Email <input type="email" name="email" autocomplete="email" placeholder="name@example.com" maxlength="254" required></label>
+            <label>Phone number
+              <input type="tel" name="phone" inputmode="numeric" autocomplete="tel"
+                pattern="[0-9٠-٩۰-۹]{11}" title="Enter exactly 11 digits" aria-describedby="editPhoneHelp" required>
+              <small id="editPhoneHelp">Enter 11 digits.</small>
+            </label>
+            <label>Delivery area <select name="area" id="editArea" required><option value="">Choose a delivery area</option></select></label>
+            <label>Street address <textarea name="street" autocomplete="street-address" rows="2" maxlength="250" required></textarea></label>
+            <label>Order notes (optional) <textarea name="notes" rows="2" maxlength="500"></textarea></label>
+          </section>
+          <section aria-labelledby="editDishes">
+            <h3 id="editDishes">Dishes</h3>
+            <ul class="item-list" id="editItems"></ul>
+            <div class="add-order-dish">
+              <label>Add a dish <select id="addDish"><option value="">Choose a dish</option></select></label>
+              <button class="secondary" id="addDishButton" type="button">Add</button>
+            </div>
+            <dl class="price-breakdown" aria-live="polite">
+              <div><dt>Subtotal</dt><dd id="editSubtotal"></dd></div>
+              <div><dt>Delivery fee</dt><dd id="editDeliveryFee"></dd></div>
+              <div class="grand-total"><dt>Total</dt><dd id="editTotal"></dd></div>
+            </dl>
+          </section>
+        </div>
+        <div class="form-actions">
+          <button class="primary" type="submit">Save changes</button>
+          <button class="secondary" type="button" id="cancelOrderEdit">Cancel</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <ul class="orders-list" id="ordersList"></ul>
+
+    <details class="panel previous-order">
+      <summary>Find an older order</summary>
+      <form id="findOrder" class="find-order">
+        <p>Use the reference from your order confirmation and the phone number you entered.</p>
+        <label>Order reference <input name="reference" pattern="[0-9a-fA-F]{24}" maxlength="24" required></label>
+        <label>Phone used at checkout <input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
+        <p id="findMessage" role="status"></p>
+        <button class="secondary" type="submit">Find order</button>
+      </form>
+    </details>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/delivery-validation.js"></script>
+  <script src="js/delivery.js"></script>
+  <script src="js/my-orders.js"></script>
+</body>
+</html>
+

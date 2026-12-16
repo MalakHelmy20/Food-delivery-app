@@ -1,0 +1,248 @@
+/* =========================================================
+   CHRISTMAS VIBES — optional, one file, easy to switch off
+   Turned on by js/christmas.js. Nothing here is needed by the
+   rest of the site: it only repaints a few colour variables
+   and adds decorations on top of the page.
+   Delete the <script> line in a page and that page is back
+   to normal.
+   ========================================================= */
+
+/* ---- 1. the colours: amber becomes Christmas red ---- */
+:root {
+  --accent: #C0392B;
+  --accent-label: #A32B1F;
+}
+
+html.dark {
+  --accent: #E05A4B;
+  --accent-label: #F08A7C;
+}
+
+/* the dark bar and its contents stay above the snow */
+#header { position: relative; z-index: 10; }
+
+/* ---- 2. a thin red-and-green ribbon at the very top ---- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  z-index: 960;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    #C0392B 0 28px, #F7F7F7 28px 56px, #1F6B3B 56px 84px, #F7F7F7 84px 112px
+  );
+}
+
+html.dark body::before {
+  background: repeating-linear-gradient(
+    90deg,
+    #E05A4B 0 28px, #23262D 28px 56px, #3C9A5F 56px 84px, #23262D 84px 112px
+  );
+}
+
+/* ---- 3. the snow ---- */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.xmas-snow span {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 6px rgba(255, 255, 255, .8);
+  animation: xmas-fall linear infinite;
+}
+
+html:not(.dark) .xmas-snow span {
+  box-shadow: 0 0 4px rgba(29, 29, 29, .2);
+  opacity: .85;
+}
+
+@keyframes xmas-fall {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+  100% { transform: translate3d(var(--drift, 30px), 110vh, 0) rotate(220deg); }
+}
+
+/* ---- 4. the little tree, next to the logo in the dark bar ---- */
+.xmas-tree {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 32px;
+  margin-left: 10px;
+  pointer-events: none;
+  animation: xmas-sway 6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+@keyframes xmas-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+
+@media (max-width: 700px) { .xmas-tree { display: none; } }
+
+/* ---- 5. the garland: pine branches, lights and a bow ---- */
+.xmas-swag {
+  position: relative;
+  height: 48px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-swag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- 6. the Christmas banner with Santa in the kitchen ---- */
+.xmas-banner {
+  display: flex;
+  align-items: stretch;
+  max-height: 300px;
+  position: relative;
+  background: linear-gradient(120deg, #7E2118 0%, #C0392B 58%, #A32B1F 100%);
+  color: #FFF6EA;
+  overflow: hidden;
+}
+
+.xmas-banner .xmas-copy {
+  flex: 1 1 54%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 30px var(--pad, 40px) 30px 218px;
+}
+
+.xmas-banner .xmas-eyebrow {
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: #FFD98A;
+}
+
+.xmas-banner h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 2.3vw, 30px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.xmas-banner p {
+  max-width: 46ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #FFE3D2;
+}
+
+.xmas-banner .xmas-photo {
+  flex: 0 0 42%;
+  min-height: 240px;
+  position: relative;
+}
+
+.xmas-banner .xmas-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.xmas-banner .xmas-deer {
+  position: absolute;
+  left: -12px;
+  bottom: -2px;
+  height: 82%;
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+}
+
+/* the photo goes on top on a phone, the words under it */
+@media (max-width: 820px) {
+  .xmas-banner { flex-direction: column-reverse; max-height: none; }
+  .xmas-banner .xmas-photo { flex: 0 0 auto; height: 180px; }
+  .xmas-banner .xmas-copy { padding: 20px 20px 20px 118px; }
+  .xmas-banner .xmas-deer { height: 132px; left: -10px; bottom: 0; }
+}
+
+/* ---- 7. santa's hat on the logo ---- */
+#logo { position: relative; }
+
+.xmas-hat {
+  position: absolute;
+  right: -18px;
+  top: -14px;
+  width: 30px;
+  height: 26px;
+  pointer-events: none;
+  transform: rotate(-12deg);
+}
+
+@media (max-width: 700px) { .xmas-hat { display: none; } }
+
+/* ---- 8. respect people who asked for less motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow span,
+  .xmas-tree { animation: none; }
+  .xmas-snow { display: none; }
+}
+
+/* ---- 10. the Christmas music button ---- */
+.xmas-music {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--chip-bg, #fff);
+  color: var(--chip-fg, #1b1b1b);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  transition: transform .18s ease, background .18s ease;
+}
+
+.xmas-music:hover { transform: scale(1.06); }
+
+.xmas-music svg { width: 22px; height: 22px; }
+
+.xmas-music .note { display: block; }
+.xmas-music .bars { display: none; }
+.xmas-music.is-on .note { display: none; }
+.xmas-music.is-on .bars { display: block; }
+.xmas-music.is-on { background: #C0392B; color: #FFF6EA; }
+
+.xmas-music .bars rect {
+  transform-origin: 50% 100%;
+  animation: xmas-bar 900ms ease-in-out infinite;
+}
+
+.xmas-music .bars rect:nth-child(2) { animation-delay: .18s; }
+.xmas-music .bars rect:nth-child(3) { animation-delay: .36s; }
+.xmas-music .bars rect:nth-child(4) { animation-delay: .54s; }
+
+@keyframes xmas-bar {
+  0%, 100% { transform: scaleY(.35); }
+  50%      { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-music .bars rect { animation: none; }
+}

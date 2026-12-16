@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280">
+  <title>Manage dishes | Kebda W Sada2etha</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem("kebda-theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/manage.css">
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Switch light / dark theme">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+</button>
+
+<main class="form-page">
+  <h1>Manage the menu</h1>
+  <p role="status" id="status"></p>
+
+  <div class="form-layout">
+    <section class="panel">
+      <h2 id="formTitle">Add a dish</h2>
+      <form id="dishForm">
+        <label>Name
+          <input type="text" id="name" required maxlength="80">
+        </label>
+        <label>Category
+          <select id="category" required>
+            <option>Sandwiches</option>
+            <option>Main Plates</option>
+            <option>Sides &amp; Drinks</option>
+            <option>Desserts</option>
+          </select>
+        </label>
+        <label>Price in EGP
+          <input type="number" id="price" required min="0">
+        </label>
+        <label>Description
+          <input type="text" id="description" required maxlength="160">
+        </label>
+        <label>Image file
+          <input type="text" id="image" maxlength="120" placeholder="kofta-sand.jpg">
+        </label>
+        <div class="field-row">
+          <label>Calories
+            <input type="number" id="calories" min="0" value="0">
+          </label>
+          <label>Cook time (min)
+            <input type="number" id="prep" min="0" value="0">
+          </label>
+          <label>Serves
+            <input type="text" id="serves" value="1" maxlength="20">
+          </label>
+        </div>
+        <label>Ingredients (comma separated)
+          <input type="text" id="ingredients" maxlength="300">
+        </label>
+        <label>Allergens (comma separated)
+          <input type="text" id="allergens" maxlength="200">
+        </label>
+        <div class="actions">
+          <button type="submit" id="saveBtn">Add dish</button>
+          <button type="button" id="cancelBtn" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Dishes <span id="count"></span></h2>
+      <div id="list">Loading...</div>
+    </section>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/manage.js"></script>
+</body>
+</html>

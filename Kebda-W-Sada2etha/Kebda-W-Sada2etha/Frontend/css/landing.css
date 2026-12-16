@@ -1,0 +1,245 @@
+/* =========================================================
+   LANDING PAGE — rebuilt from the Figma "Premium Stays" frame
+   Frame size: 1280 x 4888 px. Every element is placed with the
+   same left / top / width / height values as in Figma.
+   ========================================================= */
+
+.page {
+  display: flex;            /* the page is a column of blocks, top to bottom */
+  flex-direction: column;
+  width: 1280px;
+  height: 4888px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--bg);
+}
+/* every block keeps its fixed width and height from the Figma */
+.page section, .page footer { position: relative; width: 1280px; flex: none; }
+.abs { position: absolute; }
+
+/* shared text styles */
+.eyebrow {
+  position: absolute;
+  font-family: var(--font-label);
+  font-weight: 400;              /* Figma: Raleway 400, 17px, line-height 31.37px, letter-spacing 3px */
+  font-size: 17px;
+  line-height: 31.37px;
+  letter-spacing: 3px;
+  margin-top: -4.69px;           /* keeps the text where it was (old line-height was 18px) */
+  color: var(--accent);
+  white-space: nowrap;
+}
+.title {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-weight: 700;              /* Figma: Roslindale Deck Narrow Bold */
+  font-synthesis: none;          /* do not fake bold when the fallback font is used */
+  color: var(--text);
+  letter-spacing: 0;             /* Figma: 0 (the few titles that differ set their own below) */
+  font-synthesis: none;
+}
+
+/* =========================================================
+   Header + Hero  (y 0 → 785)
+   ========================================================= */
+.hero { height: 785px; }
+.hero-img { position: absolute; inset: 0; width: 1280px; height: 785px; object-fit: cover; }
+.hero::after { /* Figma: image fill #000000 58% */
+  content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .58);
+}
+.hero > *:not(.hero-img) { z-index: 1; }
+
+.logo {  /* Figma LOGO: 111 x 53, top 45, left 59, Playfair Display SC 40px, #FFFFFF */
+  position: absolute; left: 59px; top: 45px;
+  font-family: var(--font-logo); font-weight: 400; font-size: 40px; line-height: normal; letter-spacing: 0; color: #FFFFFF;  /* Figma line-height 100% = normal */
+}
+.nav {  /* Figma Frame 2: horizontal, top 58, left 295, gap 52.06px, height 26 */
+  position: absolute; top: 58px; left: 295px; height: 26px;
+  display: flex; gap: 52.06px;
+}
+.nav a {  /* Figma: EB Garamond 400, 22px, line height 25.41px, letter spacing -0.44px, #FFFFFF */
+  font-family: var(--font-nav); font-weight: 400; font-size: 22px; line-height: 25.41px; letter-spacing: -0.44px;
+  color: #FFFFFF; white-space: nowrap;
+}
+.nav a:hover { color: var(--accent); }
+.btn-book {
+  position: absolute; left: 1122px; top: 54px; width: 99px; height: 42px;
+  background: #FFFFFF; color: #1D1D1D;
+  font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 25.41px; letter-spacing: -0.44px; text-align: center;  /* Figma: Manrope 600, 15px / 25.41px, -0.44px */
+  display: grid; place-items: center; white-space: nowrap;
+}
+.nav-line { position: absolute; left: 59px; top: 133px; width: 1162px; height: 1px; background: rgba(255, 255, 255, .2); }
+.hero-title {  /* Figma: 1042 x 31, top 337, left 119, Roslindale Deck Narrow Bold 42px, letter spacing 1px */
+  position: absolute; left: 119px; top: 337px; width: 1042px; height: 31px; text-align: center; white-space: nowrap;
+  font-family: var(--font-heading); font-weight: 700; font-synthesis: none;
+  font-size: 42px; line-height: 30.03px; letter-spacing: 1px; color: #FFFFFF;
+}
+.hero-sub {  /* Figma: 21px, top 398, left 160, opacity 92% */
+  position: absolute; left: 160px; top: 398px; width: 961px; height: 39px; text-align: center; white-space: nowrap;
+  font-family: var(--font-body); font-weight: 500; font-size: 21px; line-height: 38.45px; color: #FFFFFF; letter-spacing: 1px; opacity: .92;  /* Figma: Manrope 500, 21px / 38.45px, 1px */
+}
+.hero-down { position: absolute; left: 630px; top: 730px; width: 20px; height: 20px; color: #FFFFFF; }
+
+/* =========================================================
+   About + category images  (y 785 → 1700)
+   ========================================================= */
+.about { height: 915px; }
+.exp-box { position: absolute; left: 83px; top: 141px; width: 194px; height: 107px; }
+.exp-box::before, .exp-box::after { /* the two orange brackets */
+  content: ""; position: absolute; top: 0; width: 60px; height: 107px; box-sizing: border-box;
+  border: 4px solid var(--accent-box);
+}
+.exp-box::before { left: 0; border-right: 0; }
+.exp-box::after { right: 0; width: 59px; border-left: 0; }
+.exp-num { position: absolute; left: 24px; top: 40.3px; font-family: var(--font-label); font-weight: 700; font-size: 43.91px; line-height: 27.39px; letter-spacing: 0;  /* Figma: Raleway 700, 43.91px / 27.39px */ color: var(--text); }
+.exp-txt { position: absolute; left: 86px; top: 34.1px; font-family: 'Old Standard TT', Georgia, serif; font-weight: 400; font-size: 16.6px; line-height: 17.8px; letter-spacing: -0.31px;  /* Figma: Old Standard TT 400, 16.6px / 17.8px, -0.31px */ color: var(--text); white-space: nowrap; }
+
+.about .eyebrow { left: 333px; top: 130px; }
+.about-title { left: 333px; top: 168px; width: 288px; font-size: 28px; line-height: 42px; letter-spacing: -0.55px; }  /* Figma: Roslindale 28px / 42px, -0.55px */
+.about-text { position: absolute; left: 677px; top: 100px; width: 519px; font-weight: 400; font-size: 16px; line-height: 31.37px; letter-spacing: 0; color: var(--text); }  /* Figma: Manrope 400, 16px / 31.37px, 0 */
+html.dark .about-title, html.dark .about-text { color: #F5F5F5; }  /* Figma dark: #F5F5F5 */
+
+.cat-row { position: absolute; left: 75px; top: 478px; display: flex; gap: 38px; }  /* Figma: 4 cards 254 wide, 38px apart */
+.cat-row { scroll-margin-top: 120px; }
+.cat { position: relative; width: 254px; height: 373px; overflow: hidden; }
+.cat img { width: 254px; height: 373px; object-fit: cover; transition: transform .4s; }
+.cat:hover img { transform: scale(1.06); }
+.cat::after { /* Figma: linear gradient #000 81% → transparent */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .12) 55%, rgba(0, 0, 0, .1) 100%);
+}
+.cat span {
+  position: absolute; left: 0; right: 0; top: 167.3px; z-index: 1; text-align: center;
+  font-family: var(--font-heading); font-weight: 700; font-synthesis: none; font-size: 20px; line-height: 31.37px; color: #FFFFFF; letter-spacing: 0;  /* Figma: Roslindale 700, 20px / 31.37px, 0 */
+}
+
+
+/* =========================================================
+   Services grid  (y 1700 → 2450)
+   ========================================================= */
+.services { height: 750px; }
+.services .eyebrow { left: 80px; top: 60px; font-size: 14.92px; line-height: 27.53px; letter-spacing: 2.63px; margin-top: -2.77px; }  /* Figma: Raleway 400, 14.92px / 27.53px, 2.63px */
+.services-title { left: 80px; top: 101px; width: 265px; font-size: 22.81px; line-height: 36.85px; letter-spacing: -0.48px; }  /* Figma: 22.81px / 36.85px, -0.48px */
+
+.svc { position: absolute; width: 250px; margin-left: -5px; text-align: center; }
+.svc .ico { height: 34px; display: flex; align-items: center; justify-content: center; }
+.svc h3 {
+  margin-top: 6.3px; font-family: var(--font-heading); font-weight: 700; font-synthesis: none; font-size: 16px; line-height: 31.37px;
+  color: var(--text); letter-spacing: 0;  /* Figma: Roslindale 700, 16px / 31.37px, 0 */
+}
+.svc p { margin: 10px auto 0; width: 231px; font-weight: 400; font-size: 10px; line-height: 19px; letter-spacing: 0; color: var(--text-soft); }
+/* all 11 services show in both themes (the Figma dark frame hides row 3; we chose to show it) */
+
+/* =========================================================
+   Why choose us (FAQ)  (y 2450 → 3000)
+   ========================================================= */
+.why { height: 550px; }
+.why-img { position: absolute; left: 70px; top: 41px; width: 471px; height: 438px; object-fit: cover; }
+.why .eyebrow { left: 590px; top: 46px; }
+.why-title { left: 590px; top: 87.3px; font-size: 28px; line-height: 31.37px; white-space: nowrap; letter-spacing: 0; }
+.faq { position: absolute; left: 588px; top: 146px; width: 622px; display: flex; flex-direction: column; gap: 20px; }
+.faq-item { background: var(--faq-bg); transition: background-color .25s; }
+.faq-q {
+  width: 100%; height: 52px; padding: 0 33px 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 500; font-size: 15px; line-height: 31.37px; letter-spacing: 0; color: var(--text); text-align: left;
+  cursor: pointer; list-style: none;   /* hide the default triangle of <summary> */
+}
+.faq-q::-webkit-details-marker { display: none; }
+.faq-q svg { width: 24px; height: 24px; transition: transform .25s; }
+.faq-a { padding: 0 40px 21px 24px; font-weight: 400; font-size: 13px; line-height: 22px; letter-spacing: 0; color: var(--faq-answer); margin-top: 0; }
+.faq-item[open] .faq-q svg { transform: rotate(-90deg); } /* open item shows ">" like the design */
+
+/* =========================================================
+   Testimonials  (y 3000 → 3460)
+   ========================================================= */
+.testimonials { height: 460px; }
+.testimonials .eyebrow { left: 80px; top: 47px; }
+.test-title { left: 80px; top: 90px; font-size: 26px; line-height: 31.37px; white-space: nowrap; letter-spacing: 0; } /* Figma: Roslindale 700 26px/31.37px, ls 0 */
+.arrow {
+  position: absolute; top: 83px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--chip-bg); color: var(--chip-fg); display: grid; place-items: center;
+}
+.arrow svg { width: 18px; height: 18px; }
+.arrow.prev { left: 1118px; } .arrow.next { left: 1168px; }
+
+.slider { position: absolute; left: 80px; top: 146px; width: 1120px; height: 229px; overflow: hidden; }
+.track { display: flex; gap: 36px; transition: transform .45s ease; }
+.review {
+  position: relative; flex: 0 0 542px; height: 229px; background-color: var(--card-bg);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .035 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.review .avatar { position: absolute; left: 18px; top: 27px; width: 75px; height: 75px; border-radius: 50%; border: 2px solid var(--text); object-fit: cover; }
+.review h4 { position: absolute; left: 119px; top: 29.09px; font-size: 24.83px; line-height: 27.83px; letter-spacing: 0; font-weight: 700; color: var(--text); }  /* Figma name: Manrope 700, 24.83px / 27.83px */
+.review .meta { position: absolute; left: 119px; top: 63.1px; font-family: var(--font-label); font-weight: 400; font-size: 13.92px; line-height: 27.83px; letter-spacing: 0; color: var(--text); white-space: nowrap; }  /* Figma Local Guide: Raleway 400, 13.92px / 27.83px */
+.review .meta b { font-weight: 700; font-size: 14.84px; margin-left: 5px; }  /* Figma "27 reviews": Raleway 700, 14.84px / 27.83px */
+.review .stars { position: absolute; left: 119px; top: 98px; height: 15px; display: flex; gap: 0; }
+.review .stars svg { width: 15px; height: 15px; fill: #FEA500; }
+.review .ago { position: absolute; left: 206px; top: 100px; font-size: 11.1px; line-height: 16px; color: var(--text); }
+.review p { position: absolute; left: 119px; top: 139px; width: 384.09px; font-size: 14.41px; line-height: 30px; letter-spacing: 0; color: var(--text); font-weight: 500; }  /* Figma review 1: Manrope 500, 14.41px / 30px */
+.review .g {
+  position: absolute; left: 479px; top: 20px; width: 43px; height: 43px; border-radius: 50%;
+  background: var(--chip-bg); display: grid; place-items: center;
+}
+.review .g svg { width: 22px; height: 22px; }
+
+.dots { position: absolute; left: 590px; top: 417px; display: flex; gap: 11px; height: 10px; }
+.dots button { width: 10px; height: 10px; border-radius: 5px; background: var(--dot); transition: width .3s; }
+.dots button.active { width: 36px; background: var(--chip-bg); }
+
+/* =========================================================
+   Service areas gallery  (y 3460 → 4400)
+   ========================================================= */
+.areas { height: 940px; }
+.areas .eyebrow { left: 80px; top: 54px; }
+.areas-title { left: 80px; top: 96.3px; font-size: 26px; line-height: 31.37px; white-space: nowrap; letter-spacing: 0; }
+.areas-text { position: absolute; left: 80px; top: 149px; width: 1130px; font-family: var(--font-label); font-size: 16px; letter-spacing: -0.2px; line-height: 27px; color: var(--text); }
+.area-main { position: absolute; left: 398px; top: 322px; width: 663px; height: 467px; object-fit: cover; }
+.area-left { position: absolute; left: 0; top: 550px; width: 107px; height: 317px; object-fit: cover; cursor: pointer; }
+.area-right { position: absolute; left: 1173px; top: 385px; width: 107px; height: 467px; object-fit: cover; cursor: pointer; }
+.area-line { position: absolute; top: 700px; height: 1px; background: var(--line); }
+.area-line.l { left: 107px; width: 291px; } .area-line.r { left: 1061px; width: 112px; }
+.area-dash { position: absolute; left: 304px; top: 697px; width: 30px; height: 7px; background: var(--line); }
+.area-name { position: absolute; left: 247px; top: 455.5px; z-index: 2; font-family: var(--font-heading); font-weight: 700; font-synthesis: none; font-size: 48px; line-height: 19px; color: var(--area-title); letter-spacing: 0; white-space: nowrap; }
+.area-find { position: absolute; left: 126px; top: 771px; font-family: var(--font-heading); font-weight: 700; font-synthesis: none; font-size: 26px; line-height: 31.37px; color: var(--area-sub); letter-spacing: 0; }
+
+/* =========================================================
+   Call to action + footer  (y 4400 → 4888)
+   ========================================================= */
+.cta { height: 212px; }
+.cta-box { position: absolute; left: 112px; top: 46px; width: 1056px; height: 166px; background: var(--cta-bg); border-radius: 10px 10px 0 0;
+  display: flex; align-items: flex-start; gap: 102px; padding: 50px 0 0 56px; }
+.cta-box p { width: 506px; font-size: 16px; line-height: 33px; font-weight: 600; letter-spacing: 0; color: var(--text); }  /* Figma: Manrope SemiBold 16px / 33px */
+.cta-btn {
+  margin-top: 12px; width: 350px; height: 42px;
+  background: var(--btn-bg); color: var(--btn-fg); font-size: 15px; font-weight: 600;
+  display: grid; place-items: center; white-space: nowrap;
+}
+
+.footer { height: 189px; background: var(--footer-bg); color: var(--footer-text); }
+.f-logo { position: absolute; left: 70px; top: 68.4px; font-family: var(--font-logo); font-weight: 400; font-size: 40px; line-height: normal; letter-spacing: 0; color: #393C42; }
+.f-col { position: absolute; top: 38px; }
+.f-col li { height: 46px; padding-top: 1px; font-weight: 400; font-size: 16px; line-height: normal; letter-spacing: 0; display: flex; align-items: flex-start; gap: 0; white-space: nowrap; }
+.f-col.bullets li::before { content: ""; width: 4px; height: 4px; background: var(--footer-text); margin: 10px 15px 0 0; flex: none; }
+.f-col li svg { width: 13px; height: 13px; margin: 6px 8px 0 0; flex: none; fill: var(--footer-text); }
+.f-col li svg.pin { width: 9px; height: 12px; margin-top: 7.5px; }  /* Figma address pin: 9x12, #393C42 */
+.f-col li svg.phone { width: 12px; height: 12px; margin-top: 6.5px; }  /* Figma phone icon: 12x12, #393C42 */
+.f-col .head { font-weight: 700; }
+.f-col a:hover { color: var(--accent); }
+.f-c1 { left: 302px; } .f-c2 { left: 465px; } .f-c3 { left: 673px; } .f-c4 { left: 987px; }
+
+.bottom { height: 87px; background: var(--bottom-bg); }
+.bottom p { position: absolute; left: 70px; top: 31px; font-size: 20px; line-height: 27px; color: var(--bottom-text); }  /* Figma: 560 x 27, top 4832, left 70, Manrope 20px, #CFCFCF */
+.social { position: absolute; top: 23px; width: 41px; height: 41px; border-radius: 50%; background: #FFFFFF; color: #000000; display: grid; place-items: center; }
+.social svg { width: 21px; height: 21px; fill: currentColor; }
+.social:nth-of-type(1) { left: 1083px; } .social:nth-of-type(2) { left: 1131px; } .social:nth-of-type(3) { left: 1180px; }
+
+/* Two-line logo: "Kebda" uses the Figma LOGO font, size and colour;
+   "W SADA2ETHA" sits under it in small letters. Used in the header and footer. */
+.logo small, .f-logo small {
+  display: block; margin-top: -10px; padding-left: 3px;
+  font-family: var(--font-body); font-size: 11px; line-height: 12px; letter-spacing: 3.2px;
+}
+
+/* Figma 'Wi-Fi' label is set in all capitals (the other service labels are capital first letter only) */
+.svc:first-of-type h3 { text-transform: uppercase; }

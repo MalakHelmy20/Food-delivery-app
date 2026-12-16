@@ -1,0 +1,94 @@
+/* Shared layout for the checkout and menu management forms. */
+.form-page {
+  width: min(1100px, calc(100% - 2 * var(--pad)));
+  margin: 38px auto 90px;
+}
+
+.form-page h1, .form-page h2 {
+  font-family: var(--font-heading);
+  line-height: 1.1;
+}
+
+.form-page h1 { font-size: clamp(34px, 5vw, 58px); margin-bottom: 18px; }
+.form-page h2 { font-size: 27px; margin-bottom: 16px; }
+.form-page [role="status"]:not(:empty) { margin-bottom: 14px; }
+.form-page [hidden] { display: none; }
+
+.form-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+.panel {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.form-page fieldset { border: 0; min-width: 0; }
+.form-page label { display: block; margin-bottom: 14px; font-size: 14px; font-weight: 700; }
+.form-page input:not([type="checkbox"]), .form-page select, .form-page textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px 10px;
+  border: 1px solid var(--muted);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+.form-page textarea { resize: vertical; }
+.form-page .check { display: flex; align-items: center; gap: 8px; }
+.form-page input[type="checkbox"] { accent-color: var(--accent); }
+
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.optional-fields { margin-bottom: 16px; }
+.optional-fields summary { cursor: pointer; margin-bottom: 12px; font-weight: 700; }
+
+.primary, .secondary {
+  display: inline-block;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.primary { background: var(--btn-bg); color: var(--btn-fg); }
+.form-page :disabled { cursor: default; opacity: .65; }
+.form-actions, .item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#placeOrder, .confirmation .primary { margin-top: 16px; }
+.confirmation p + p { margin-top: 6px; }
+.text-link { text-decoration: underline; text-underline-offset: 3px; }
+
+.item-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.item-list li div { min-width: 0; overflow-wrap: anywhere; }
+.item-list small { display: block; margin-top: 3px; }
+.item-list .quantity-label { margin: 0; }
+.form-page .quantity-label input { width: 68px; }
+.price-breakdown { display: grid; gap: 7px; margin: 16px 0; }
+.price-breakdown > div { display: flex; justify-content: space-between; gap: 12px; }
+.price-breakdown dd { text-align: right; }
+.price-breakdown .grand-total { border-top: 1px solid var(--line); padding-top: 8px; font-size: 19px; font-weight: 700; }
+.theme-toggle span { font-size: 23px; line-height: 1; }
+.form-page label small { display: block; margin-top: 5px; font-weight: 400; }
+
+@media (max-width: 760px) {
+  .form-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 500px) {
+  .form-page { width: calc(100% - 32px); margin-top: 26px; }
+  .field-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
