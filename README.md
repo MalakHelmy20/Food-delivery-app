@@ -16,7 +16,7 @@ Kebda W Sada2etha is an Egyptian street-food menu and delivery site for Alexandr
 
 ## Tech stack
 
-- Frontend — HTML, CSS, vanilla JavaScript, and the browser's Fetch API.
+- Frontend — HTML, CSS, JavaScript, and the browser's Fetch API.
 - Backend — Node.js, Express, MongoDB, and Mongoose. Nodemon restarts the development server when backend code changes.
 
 ## Run the project
